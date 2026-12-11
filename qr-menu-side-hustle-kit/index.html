@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Menu Side Hustle Kit — @groww.ithjen</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --dot: #E3DAC6;
+      --card: #FFFFFF;
+      --ink: #161B33;
+      --ink-muted: #4A516D;
+      --yellow: #FBC02D;
+      --yellow-soft: #FFF7D6;
+      --yellow-border: #D9A114;
+      --red: #F05252;
+      --green: #169C58;
+      --blue: #3B66F5;
+      --purple: #6D4AFF;
+      --orange: #E85D2A;
+      --dhaba-red: #B81D24;
+      --radius: 16px;
+      --shadow: 0 4px 0 var(--ink);
+      --shadow-sm: 0 3px 0 var(--ink);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 238, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: #FFF;
+      border-color: var(--ink);
+    }
+
+    .nav-cta {
+      background: var(--yellow) !important;
+      border: 2px solid var(--ink) !important;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FFF;
+      border: 2px solid var(--ink);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .pill-red { background: var(--red); }
+    .pill-green { background: var(--green); }
+    .pill-blue { background: var(--blue); }
+    .pill-purple { background: var(--purple); }
+    .pill-dark { background: var(--ink); }
+
+    .hl {
+      background: linear-gradient(180deg, transparent 42%, var(--yellow) 42%, var(--yellow) 94%, transparent 94%);
+      padding: 0 4px;
+      display: inline;
+    }
+
+    .hl-block {
+      display: inline-block;
+      background: var(--yellow);
+      padding: 2px 14px 6px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .tip-box {
+      background: var(--yellow-soft);
+      border: 2px dashed var(--yellow-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .tip-box strong { color: var(--ink); }
+
+    section {
+      padding: 46px 0;
+      border-bottom: 1.5px dashed #DDD3BC;
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .sec-title {
+      font-size: clamp(1.65rem, 3.3vw, 2.3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-top: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero { padding: 42px 0 48px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .handle-tag {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.6vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-bottom: 22px;
+      max-width: 520px;
+    }
+
+    .hero-sub strong { color: var(--ink); }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #FFF;
+      border: 2px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    .chip:hover { transform: translateY(-2px); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn-primary { background: var(--yellow); color: var(--ink); }
+    .btn-green { background: var(--green); color: #FFF; }
+    .btn-dark { background: var(--ink); color: #FFF; }
+    .btn-white { background: #FFF; color: var(--ink); }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; border-radius: 9px; }
+
+    .showcase-stage {
+      position: relative;
+      background: radial-gradient(circle at center, rgba(251, 192, 45, 0.24) 0%, rgba(251, 192, 45, 0.08) 58%, transparent 72%);
+      padding: 14px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .qr-standee-mini {
+      width: 196px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-card-mini {
+      background: #FFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .qr-card-mini .scan-lbl { font-weight: 800; font-size: 0.84rem; margin-bottom: 8px; }
+    .qr-card-mini .shop-lbl { font-weight: 800; font-size: 0.86rem; color: var(--dhaba-red); margin-top: 6px; }
+
+    .price-pill {
+      background: var(--green);
+      color: #FFF;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .phone-frame {
+      width: 320px;
+      max-width: 100%;
+      background: #FFF;
+      border: 4px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: 0 8px 0 var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dhaba-offer-banner {
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      text-align: center;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .dhaba-header {
+      background: var(--dhaba-red);
+      color: #FFF;
+      padding: 14px 16px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .dhaba-header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .dhaba-header h3 { font-size: 1.2rem; font-weight: 900; letter-spacing: -0.01em; }
+    .dhaba-sub { font-size: 0.78rem; opacity: 0.92; margin-top: 2px; }
+
+    .dhaba-filters {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px 4px;
+      overflow-x: auto;
+      background: #FFFDF8;
+    }
+
+    .filter-tab {
+      border: 1.5px solid var(--ink);
+      background: #FFF;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-tab.active { background: var(--ink); color: #FFF; }
+
+    .dhaba-list {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      background: #FFFDF8;
+    }
+
+    .dish-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FAF3E6;
+      border: 1.5px solid #E5D9C3;
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+
+    .dish-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .dish-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      background: #FFF;
+    }
+
+    .veg-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border: 1.5px solid var(--green);
+      border-radius: 2px;
+      position: relative;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .veg-dot::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .dish-name { font-weight: 800; font-size: 0.88rem; line-height: 1.2; }
+    .dish-price { font-weight: 800; font-size: 0.82rem; color: var(--orange); }
+
+    .qty-ctrl { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: #FFF;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn.add { background: var(--yellow); }
+    .qty-val { font-weight: 800; font-size: 0.84rem; min-width: 16px; text-align: center; }
+
+    .dhaba-footer { border-top: 2px solid var(--ink); padding: 10px 12px 12px; background: #FFF; }
+
+    .table-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .table-row input {
+      width: 120px;
+      padding: 4px 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .wa-order-btn {
+      width: 100%;
+      background: var(--green);
+      color: #FFF;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .wa-order-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .updated-stamp { text-align: center; font-size: 0.7rem; color: var(--ink-muted); margin-top: 7px; font-weight: 600; }
+
+    .fact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .fact-card { display: flex; align-items: flex-start; gap: 14px; }
+
+    .status-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #FFF;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .status-warn { background: var(--red); }
+    .status-ok { background: var(--green); }
+    .fact-card h3 { font-size: 1.02rem; font-weight: 800; margin-bottom: 4px; }
+    .fact-card p { font-size: 0.92rem; color: var(--ink-muted); }
+    .sources-note { margin-top: 14px; font-size: 0.82rem; color: var(--ink-muted); font-weight: 600; }
+
+    .flow-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
+
+    .flow-step {
+      background: #FFF;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 14px 10px;
+      text-align: center;
+      position: relative;
+    }
+
+    .flow-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 8px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      background: #F4F1EA;
+    }
+
+    .flow-step strong { display: block; font-size: 0.9rem; line-height: 1.2; }
+    .flow-step span { font-size: 0.8rem; color: var(--ink-muted); font-weight: 600; }
+
+    .checklist-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+    .req-card { display: flex; align-items: center; gap: 14px; cursor: pointer; transition: background 0.15s; }
+    .req-card.checked { background: #ECFDF3; }
+
+    .req-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      background: #FFF;
+      flex-shrink: 0;
+    }
+
+    .steps-list { display: grid; gap: 12px; }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #FFF;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 14px 18px;
+      cursor: pointer;
+    }
+
+    .step-row.done { background: #F0FDF4; }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-row.done .step-num { background: var(--green); color: #FFF; }
+
+    .step-check {
+      margin-left: auto;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: #FFF;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+
+    .code-box {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.8rem; font-weight: 800; color: var(--ink); }
+
+    .field input, .field textarea, .field select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: #FFF;
+      color: var(--ink);
+    }
+
+    .field textarea { min-height: 74px; resize: vertical; }
+
+    .prompt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 20px; }
+    .prompt-card { display: flex; flex-direction: column; gap: 12px; }
+    .prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .prompt-head-left { display: flex; align-items: center; gap: 10px; }
+
+    .prompt-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .qr-studio { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; }
+
+    .standee-preview {
+      background: #FFF;
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 8px 0 var(--ink);
+      padding: 24px 20px;
+      text-align: center;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .standee-qr-wrap {
+      background: #FFF;
+      padding: 12px;
+      border: 2px solid #E5DEC9;
+      border-radius: 14px;
+      display: inline-block;
+      margin: 12px 0;
+    }
+
+    .pricing-table { width: 100%; border-collapse: collapse; }
+    .pricing-table td { padding: 14px 12px; border-bottom: 1.5px solid #E5DEC9; vertical-align: top; }
+    .pricing-table tr:last-child td { border-bottom: none; }
+
+    .math-banner {
+      background: var(--ink);
+      color: #FFF;
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin: 18px 0;
+    }
+
+    .calc-result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+
+    .stat-box {
+      background: var(--yellow-soft);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box .val { font-size: 1.25rem; font-weight: 900; display: block; }
+    .stat-box .lbl { font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); }
+
+    .footer-hero { text-align: center; padding: 48px 0 56px; }
+
+    .first-action-box {
+      background: var(--ink);
+      color: #FFF;
+      border-radius: 18px;
+      padding: 20px 24px;
+      max-width: 620px;
+      margin: 22px auto;
+      box-shadow: var(--shadow);
+    }
+
+    .disclaimer {
+      max-width: 680px;
+      margin: 20px auto 0;
+      padding-top: 16px;
+      border-top: 1.5px dashed #CFC3A8;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #FFF;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--yellow);
+      font-weight: 800;
+      font-size: 0.88rem;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .two-col, .qr-studio, .prompt-grid, .fact-grid { grid-template-columns: 1fr; }
+      .flow-row { grid-template-columns: repeat(2, 1fr); }
+      .checklist-2x2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printable-standee, #printable-standee * { visibility: visible; }
+      #printable-standee {
+        position: fixed;
+        inset: 20mm auto auto 50%;
+        transform: translateX(-50%);
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+          <line x1="32" y1="6" x2="32" y2="14" stroke="#161B33" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="32" cy="5" r="4" fill="#FBC02D" stroke="#161B33" stroke-width="2.5"/>
+          <rect x="12" y="14" width="40" height="30" rx="14" fill="#FFFFFF" stroke="#161B33" stroke-width="3.5"/>
+          <rect x="17" y="19" width="30" height="20" rx="9" fill="#161B33"/>
+          <path d="M23 28 Q26 24 29 28" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M35 28 Q38 24 41 28" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M27 33 Q32 36 37 33" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="20" y="45" width="24" height="14" rx="6" fill="#FFFFFF" stroke="#161B33" stroke-width="3"/>
+          <rect x="18" y="43" width="28" height="6" rx="3" fill="#FBC02D" stroke="#161B33" stroke-width="2.5"/>
+        </svg>
+        <span>QR Menu Side Hustle Kit</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#fact-check">Fact Check</a>
+        <a href="#system">System</a>
+        <a href="#steps">5 Steps</a>
+        <a href="#whatsapp">WhatsApp Order</a>
+        <a href="#prompts">4 Prompts</a>
+        <a href="#qr-builder">QR &amp; Menu Builder</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#rules" class="nav-cta">Rules</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-top-meta">
+        <span class="pill pill-red">FREE GUIDE</span>
+        <span class="handle-tag">@groww.ithjen · Jugnu Guide</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1>
+            QR Menu<br />
+            <span class="hl-block">Side Hustle Kit</span>
+          </h1>
+          <p class="hero-sub">
+            Local restaurants ke liye <strong>QR menu website</strong> banao,
+            <strong>WhatsApp order</strong> jodo, aur har mahine updates ka chhota fee lo.
+          </p>
+
+          <div class="chip-row">
+            <a href="#fact-check" class="chip">✅ Fact check</a>
+            <a href="#prompts" class="chip">❐ 4 Claude prompts</a>
+            <a href="#prompts" class="chip">💬 Pitch message</a>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#qr-builder" class="btn btn-primary">Static QR + Menu Banao</a>
+            <a href="#prompts" class="btn btn-white">Prompts Copy Karo</a>
+          </div>
+
+          <p class="sources-note" style="margin-top: 16px;">
+            Updated 23 Nov 2026 · Roz ek naya AI trick: <strong>@groww.ithjen</strong>
+          </p>
+        </div>
+
+        <div class="showcase-stage">
+          <div class="qr-standee-mini">
+            <span class="pill pill-green">STATIC QR ✓</span>
+            <div class="qr-card-mini">
+              <div class="scan-lbl">Scan for menu</div>
+              <div id="hero-qr-slot" style="display:flex;justify-content:center;"></div>
+              <div class="shop-lbl">Raju Dhaba</div>
+            </div>
+            <div class="price-pill">₹300 / mahina</div>
+          </div>
+
+          <div class="phone-frame" aria-label="Raju Dhaba Interactive QR Menu Demo">
+            <div class="dhaba-offer-banner" id="demo-offer-banner">
+              🔥 Offer of the week: Free Sweet Lassi on orders above ₹400!
+            </div>
+            <div class="dhaba-header">
+              <div class="dhaba-header-top">
+                <h3>Raju Dhaba</h3>
+                <button class="btn btn-sm btn-white" id="toggle-offer-btn" type="button" style="font-size:0.7rem;padding:3px 8px;">Toggle Offer</button>
+              </div>
+              <div class="dhaba-sub">Pure veg · open now · Live Interactive Demo</div>
+            </div>
+
+            <div class="dhaba-filters" id="demo-filters">
+              <button class="filter-tab active" data-cat="All" type="button">All</button>
+              <button class="filter-tab" data-cat="Starters" type="button">Starters</button>
+              <button class="filter-tab" data-cat="Mains" type="button">Mains</button>
+              <button class="filter-tab" data-cat="Breads" type="button">Breads</button>
+              <button class="filter-tab" data-cat="Beverages" type="button">Beverages</button>
+            </div>
+
+            <div class="dhaba-list" id="demo-menu-list"></div>
+
+            <div class="dhaba-footer">
+              <div class="table-row">
+                <label for="demo-table">Table / Area:</label>
+                <input id="demo-table" type="text" value="Table 4" />
+              </div>
+              <button id="demo-wa-btn" class="wa-order-btn" type="button">
+                <span id="demo-cart-summary">0 items · ₹0</span>
+                <span>Order on WhatsApp →</span>
+              </button>
+              <div class="updated-stamp">Prices updated on 23 Nov 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fact-check">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="pill pill-red">PEHLE SACH</span>
+          <h2 class="sec-title">Viral reel ka <span class="hl">fact check</span></h2>
+        </div>
+        <span class="pill pill-dark">2 / 10</span>
+      </div>
+
+      <div class="fact-grid">
+        <div class="card fact-card">
+          <div class="status-badge status-warn">!</div>
+          <div>
+            <h3>“Har restaurant ₹300 dega”</h3>
+            <p>Ye <strong>example price</strong> hai, guarantee nahi. Kai dukaanein mana karengi; demo dikha ke poocho.</p>
+          </div>
+        </div>
+
+        <div class="card fact-card">
+          <div class="status-badge status-warn">!</div>
+          <div>
+            <h3>“Do minute mein menu ready”</h3>
+            <p><strong>Pehla draft</strong> jaldi banta hai. Asli photos, sahi prices, hosting aur QR mein aur time lagta hai.</p>
+          </div>
+        </div>
+
+        <div class="card fact-card">
+          <div class="status-badge status-ok">✓</div>
+          <div>
+            <h3>“Seedha WhatsApp pe order”</h3>
+            <p>Sahi. WhatsApp ka <strong>click-to-chat link</strong> order message pehle se likh ke chat kholta hai. Send customer dabata hai.</p>
+          </div>
+        </div>
+
+        <div class="card fact-card">
+          <div class="status-badge status-warn">!</div>
+          <div>
+            <h3>“QR to free mein banta hai”</h3>
+            <p>Adha sach. <strong>Static QR</strong> free hai aur chalta rehta hai. Kuch sites ke “free” dynamic QR trial ke baad band ho jaate hain.</p>
+          </div>
+        </div>
+
+        <div class="card fact-card">
+          <div class="status-badge status-ok">✓</div>
+          <div>
+            <h3>“Ek minute mein update”</h3>
+            <p>Sahi, agar QR <strong>tumhare apne link</strong> pe hai. Page badlo, link wahi, QR wahi.</p>
+          </div>
+        </div>
+
+        <div class="card fact-card">
+          <div class="status-badge status-warn">!</div>
+          <div>
+            <h3>“Koi bhi free hosting chalegi”</h3>
+            <p>Nahi. <strong>GitHub Pages</strong> online business ke liye allowed nahi, <strong>Vercel Hobby</strong> sirf non-commercial.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="sources-note">
+        Sources: WhatsApp Help Center, GitHub Pages docs, Vercel docs, QR Code Generator support page. Checked 23 Nov 2026.
+      </p>
+    </div>
+  </section>
+
+  <section id="system">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="pill pill-green">POORA SYSTEM</span>
+          <h2 class="sec-title">Kaise <span class="hl">kaam karta hai</span></h2>
+        </div>
+        <span class="pill pill-dark">3 / 10</span>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-step"><div class="flow-icon">📄</div><strong>Purana menu</strong><span>Photo lo</span></div>
+        <div class="flow-step"><div class="flow-icon">🤖</div><strong>Claude</strong><span>Website</span></div>
+        <div class="flow-step"><div class="flow-icon">☁️</div><strong>Hosting</strong><span>Free link</span></div>
+        <div class="flow-step"><div class="flow-icon">▦</div><strong>Static QR</strong><span>Table pe</span></div>
+        <div class="flow-step"><div class="flow-icon">💬</div><strong>WhatsApp</strong><span>Order</span></div>
+      </div>
+
+      <div class="card" style="display:flex;align-items:center;gap:14px;">
+        <div class="status-badge" style="background:var(--ink);">i</div>
+        <p style="font-size:1rem;">
+          Asli kamai website se nahi, <strong>har mahine ke updates</strong> se hai: price badle, nayi dish aayi, festival offer. QR ek baar lagta hai, kaam roz ka hai.
+        </p>
+      </div>
+
+      <h3 class="sec-title" style="font-size:1.55rem;margin-top:28px;">Kya <span class="hl">chahiye</span></h3>
+      <div class="checklist-2x2" id="req-checklist">
+        <div class="card req-card" onclick="toggleReq(this)">
+          <div class="req-icon">🤖</div>
+          <div><strong>Claude account</strong><div style="color:var(--ink-muted);font-size:0.9rem;">Free plan se shuru</div></div>
+        </div>
+        <div class="card req-card" onclick="toggleReq(this)">
+          <div class="req-icon">🖼️</div>
+          <div><strong>Menu + 5-10 photos</strong><div style="color:var(--ink-muted);font-size:0.9rem;">Owner se, permission ke saath</div></div>
+        </div>
+        <div class="card req-card" onclick="toggleReq(this)">
+          <div class="req-icon">📱</div>
+          <div><strong>Owner ka WhatsApp</strong><div style="color:var(--ink-muted);font-size:0.9rem;">Order isi number pe</div></div>
+        </div>
+        <div class="card req-card" onclick="toggleReq(this)">
+          <div class="req-icon">🌐</div>
+          <div><strong>Free hosting account</strong><div style="color:var(--ink-muted);font-size:0.9rem;">Business use allowed ho (e.g. Cloudflare Pages)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="pill pill-blue">5 STEPS</span>
+          <h2 class="sec-title">Pehla <span class="hl">menu live</span></h2>
+        </div>
+        <span class="pill pill-dark" id="steps-progress">0 / 5 Done</span>
+      </div>
+
+      <div class="steps-list" id="steps-list">
+        <div class="step-row" onclick="toggleStep(this)">
+          <div class="step-num">1</div>
+          <div><strong>Menu confirm karo</strong><div style="color:var(--ink-muted);font-size:0.92rem;">Purane menu ki photo lo. Har price owner se <strong>abhi ke hisaab se</strong> confirm karo.</div></div>
+          <span class="step-check">Mark Done</span>
+        </div>
+        <div class="step-row" onclick="toggleStep(this)">
+          <div class="step-num">2</div>
+          <div><strong>Claude se banwao</strong><div style="color:var(--ink-muted);font-size:0.92rem;"><strong>Prompt 1</strong> mein menu aur owner ka number daalo. Ek single HTML file milegi.</div></div>
+          <span class="step-check">Mark Done</span>
+        </div>
+        <div class="step-row" onclick="toggleStep(this)">
+          <div class="step-num">3</div>
+          <div><strong>Photos lagao</strong><div style="color:var(--ink-muted);font-size:0.92rem;">Owner ki ya tumhari kheechi photos. Internet se kisi aur ki photo mat uthao.</div></div>
+          <span class="step-check">Mark Done</span>
+        </div>
+        <div class="step-row" onclick="toggleStep(this)">
+          <div class="step-num">4</div>
+          <div><strong>Free hosting pe daalo</strong><div style="color:var(--ink-muted);font-size:0.92rem;">Cloudflare Pages jaisa host chuno jo business use allow kare. Link note karo.</div></div>
+          <span class="step-check">Mark Done</span>
+        </div>
+        <div class="step-row" onclick="toggleStep(this)">
+          <div class="step-num">5</div>
+          <div><strong>Static QR + test</strong><div style="color:var(--ink-muted);font-size:0.92rem;">Apne link ka <strong>static QR</strong> banao, print karke 3 phones se scan karo, phir table pe.</div></div>
+          <span class="step-check">Mark Done</span>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span style="font-size:1.7rem;">🤖</span>
+        <div><strong>Jugnu tip:</strong> Pehle apne mohalle ki ek dukaan ka demo free mein banao. Kaam dikhega, to agla client khud aayega.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="whatsapp">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="pill pill-green">WHATSAPP ORDER</span>
+          <h2 class="sec-title">Order ka <span class="hl">button</span></h2>
+        </div>
+        <span class="pill pill-dark">5 / 10</span>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <p style="margin-bottom:14px;">
+            WhatsApp ka official <strong>click-to-chat link</strong>: number ke saath pehle se likha message. Customer tap kare, chat khule, message ready.
+          </p>
+          <div style="display:grid;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div class="status-badge status-ok" style="width:30px;height:30px;font-size:0.85rem;">✓</div>
+              <div><strong>Number ka format:</strong> Country code ke saath (India = 91), bina <code>+</code>, space ya dash.</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div class="status-badge" style="width:30px;height:30px;font-size:0.8rem;background:var(--ink);">Aa</div>
+              <div><strong>Message mein kya:</strong> Dishes, quantity, table number ya address, total. Prompt 1 ye khud jod dega.</div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div class="status-badge status-warn" style="width:30px;height:30px;font-size:0.85rem;">!</div>
+              <div><strong>Kya nahi hota:</strong> Payment ya kitchen ticket automatic nahi. Owner ko reply karke confirm karna hai.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.1rem;font-weight:900;margin-bottom:12px;">Click-to-Chat Link Tester</h3>
+          <div class="form-grid">
+            <div class="field"><label for="wa-phone">Owner Number (10 digits)</label><input id="wa-phone" type="text" value="9876543210" placeholder="9876543210" /></div>
+            <div class="field"><label for="wa-table">Table / Address</label><input id="wa-table" type="text" value="Table 4" /></div>
+            <div class="field full"><label for="wa-msg">Order Items &amp; Total</label><input id="wa-msg" type="text" value="Order: 2 Paneer Tikka (₹440), Total: ₹440" /></div>
+          </div>
+          <div class="code-box" id="wa-preview-url" style="margin-top:12px;"></div>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" type="button" onclick="copyTextById('wa-preview-url', 'WhatsApp link copied!')">Copy Link</button>
+            <a id="wa-test-anchor" class="btn btn-green btn-sm" href="#" target="_blank" rel="noopener">Test in WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span style="font-size:1.7rem;">🤖</span>
+        <div><strong>Jugnu tip:</strong> Launch se pehle owner ke number pe 2 test orders bhejo, taaki pata chale message poora aur sahi pahunch raha hai.</div>
+      </div>
+      <p class="sources-note">Source: WhatsApp Help Center: click to chat. XXXXXXXXXX ki jagah owner ka number.</p>
+    </div>
+  </section>
+
+  <section id="prompts">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="pill pill-purple">CLAUDE PROMPTS</span>
+          <h2 class="sec-title">Menu <span class="hl">banao</span>, Pitch aur <span class="hl">offers</span></h2>
+        </div>
+        <span class="pill pill-dark">6–7 / 10</span>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:10px;">
+          Live Prompt Customizer <span style="font-weight:600;font-size:0.85rem;color:var(--ink-muted);">([ ] wali jagah apni details bharo — prompts automatically update honge)</span>
+        </h3>
+        <div class="form-grid">
+          <div class="field"><label for="p-rest">Restaurant Name</label><input id="p-rest" type="text" value="Raju Dhaba" /></div>
+          <div class="field"><label for="p-area">Area / City</label><input id="p-area" type="text" value="Indiranagar, Bengaluru" /></div>
+          <div class="field"><label for="p-owner">Owner Name</label><input id="p-owner" type="text" value="Raju ji" /></div>
+          <div class="field"><label for="p-num">Owner WhatsApp (10 digits)</label><input id="p-num" type="text" value="9876543210" /></div>
+          <div class="field"><label for="p-date">Updated Date</label><input id="p-date" type="text" value="23 Nov 2026" /></div>
+          <div class="field"><label for="p-setup">Setup Fee (Rs)</label><input id="p-setup" type="text" value="999" /></div>
+          <div class="field"><label for="p-link">Demo Link</label><input id="p-link" type="text" value="https://raju-dhaba.pages.dev" /></div>
+          <div class="field"><label for="p-offer">Offer Text + Valid Till</label><input id="p-offer" type="text" value="Free Sweet Lassi on orders above Rs 400, valid till 30 Nov 2026" /></div>
+          <div class="field full"><label for="p-menu">Menu List (category, dish, price, veg/non-veg)</label><textarea id="p-menu">Starters: Paneer Tikka Rs 220 (Veg); Mains: Dal Makhani Rs 180 (Veg); Breads: Butter Naan Rs 40 (Veg); Beverages: Sweet Lassi Rs 70 (Veg)</textarea></div>
+          <div class="field full"><label for="p-changes">Monthly Changes (for Prompt 2)</label><input id="p-changes" type="text" value="Paneer Tikka to Rs 240; add Masala Chai Rs 20 under Beverages; remove Veg Thali" /></div>
+        </div>
+      </div>
+
+      <div class="prompt-grid">
+        <div class="card prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-head-left"><div class="prompt-badge">1</div><div><strong>QR menu website</strong><div style="font-size:0.82rem;color:var(--ink-muted);">Pehli baar banane ke liye</div></div></div>
+            <button class="btn btn-primary btn-sm" type="button" onclick="copyTextById('prompt-1-box', 'Prompt 1 copied!')">Copy</button>
+          </div>
+          <div class="code-box" id="prompt-1-box"></div>
+        </div>
+
+        <div class="card prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-head-left"><div class="prompt-badge">2</div><div><strong>Monthly update</strong><div style="font-size:0.82rem;color:var(--ink-muted);">Owner ka WhatsApp aaya, 1 minute ka kaam</div></div></div>
+            <button class="btn btn-primary btn-sm" type="button" onclick="copyTextById('prompt-2-box', 'Prompt 2 copied!')">Copy</button>
+          </div>
+          <div class="code-box" id="prompt-2-box"></div>
+        </div>
+
+        <div class="card prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-head-left"><div class="prompt-badge">3</div><div><strong>Owner ko pitch</strong><div style="font-size:0.82rem;color:var(--ink-muted);">Demo ke saath WhatsApp message</div></div></div>
+            <button class="btn btn-primary btn-sm" type="button" onclick="copyTextById('prompt-3-box', 'Prompt 3 copied!')">Copy</button>
+          </div>
+          <div class="code-box" id="prompt-3-box"></div>
+        </div>
+
+        <div class="card prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-head-left"><div class="prompt-badge">4</div><div><strong>Festival offer</strong><div style="font-size:0.82rem;color:var(--ink-muted);">Upsell ke liye</div></div></div>
+            <button class="btn btn-primary btn-sm" type="button" onclick="copyTextById('prompt-4-box', 'Prompt 4 copied!')">Copy</button>
+          </div>
+          <div class="code-box" id="prompt-4-box"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:10px;">Live karne se pehle check</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+          <label style="display:flex;gap:8px;align-items:center;font-weight:600;font-size:0.92rem;cursor:pointer;"><input type="checkbox" /> Har dish aur price owner ke menu se match</label>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:600;font-size:0.92rem;cursor:pointer;"><input type="checkbox" /> WhatsApp button sahi number pe khulta hai</label>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:600;font-size:0.92rem;cursor:pointer;"><input type="checkbox" /> Sasta phone, slow net pe bhi page jaldi khulta hai</label>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:600;font-size:0.92rem;cursor:pointer;"><input type="checkbox" /> Neeche "Prices updated on" date sahi hai</label>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span style="font-size:1.7rem;">🤖</span>
+        <div><strong>Jugnu tip:</strong> Har update ke baad page phone pe khol ke check karo: price, WhatsApp button, aur date. Galat price se owner ka nuksaan hota hai.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="qr-builder">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="pill pill-green">INTERACTIVE STUDIO · 100% OFFLINE</span>
+          <h2 class="sec-title">Static QR + <span class="hl">Printable Standee</span> Generator</h2>
+        </div>
+        <span class="pill pill-dark">Zero Trial Expiry</span>
+      </div>
+
+      <div class="qr-studio">
+        <div class="card">
+          <h3 style="font-size:1.1rem;font-weight:900;margin-bottom:12px;">Apna Permanent Static QR Banao</h3>
+          <div class="form-grid">
+            <div class="field full"><label for="qr-url-input">Hosted Menu URL (Cloudflare Pages / Apna Link)</label><input id="qr-url-input" type="url" value="https://raju-dhaba.pages.dev" placeholder="https://your-restaurant.pages.dev" /></div>
+            <div class="field"><label for="qr-shop-input">Restaurant Name</label><input id="qr-shop-input" type="text" value="Raju Dhaba" /></div>
+            <div class="field"><label for="qr-sub-input">Standee Label</label><input id="qr-sub-input" type="text" value="Scan for menu" /></div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <button class="btn btn-primary" type="button" onclick="downloadQrSvg()">Download QR SVG</button>
+            <button class="btn btn-dark" type="button" onclick="window.print()">Print Table Standee</button>
+            <button class="btn btn-green" type="button" onclick="exportPrompt1MenuHtml()">Export Single-File Menu HTML</button>
+          </div>
+          <p class="sources-note" style="margin-top:12px;">
+            Real ISO-18004 Static QR (pure JS, no third-party tracker or trial expiry). "Export Single-File Menu HTML" creates a ready-to-host Prompt-1 menu using the details above!
+          </p>
+        </div>
+
+        <div id="printable-standee" class="standee-preview">
+          <span class="pill pill-green" style="margin-bottom:10px;">STATIC QR ✓</span>
+          <div id="standee-title" style="font-size:1.25rem;font-weight:900;">Scan for menu</div>
+          <div class="standee-qr-wrap" id="studio-qr-slot"></div>
+          <div id="standee-shop" style="font-size:1.15rem;font-weight:900;color:var(--dhaba-red);">Raju Dhaba</div>
+          <div style="font-size:0.78rem;color:var(--ink-muted);font-weight:700;margin-top:4px;">Tap or scan to order on WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="pill pill-green">PAISA</span>
+          <h2 class="sec-title">Price <span class="hl">kaise rakhein</span></h2>
+        </div>
+        <span class="pill pill-dark">8 / 10</span>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <h3 style="font-size:1.15rem;font-weight:900;">Example plan</h3>
+            <span style="border:1.5px dashed var(--ink-muted);border-radius:999px;padding:2px 10px;font-size:0.76rem;color:var(--ink-muted);font-weight:700;">sirf example</span>
+          </div>
+
+          <table class="pricing-table">
+            <tr><td><strong>Setup</strong><br /><span style="font-weight:800;color:var(--ink-muted);">₹999 ek baar</span></td><td>Menu, photos, hosting, QR print file</td></tr>
+            <tr><td><strong>Monthly</strong><br /><span style="font-weight:800;color:var(--ink-muted);">₹300</span></td><td>Har mahine price, dish, offer updates</td></tr>
+            <tr><td><strong>Extra</strong><br /><span style="font-weight:800;color:var(--ink-muted);">₹100 per offer</span></td><td>Festival banner, special combo</td></tr>
+          </table>
+
+          <div class="math-banner">10 restaurants x ₹300 = ₹3,000 / mahina</div>
+
+          <div style="display:grid;gap:10px;font-size:0.92rem;">
+            <div>🏪 <strong>Pehla client:</strong> Unka demo pehle bana ke dikhao. Rush ke baad jao, 3 se 5 baje.</div>
+            <div>📝 <strong>Likh ke tay karo:</strong> Monthly fee mein kitne updates, kab payment, kaun sa link kiske naam.</div>
+            <div>📊 <strong>Hisaab rakho:</strong> Sheet mein client, fee, payment date. Ye kamai apne income tax return mein dikhao.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.15rem;font-weight:900;margin-bottom:14px;">Interactive Side Hustle Calculator</h3>
+          <div style="display:grid;gap:14px;">
+            <div class="field"><label for="calc-clients">Restaurants: <strong id="calc-clients-val">10</strong></label><input id="calc-clients" type="range" min="1" max="50" value="10" /></div>
+            <div class="field"><label for="calc-monthly">Monthly Fee per Restaurant (₹): <strong id="calc-monthly-val">300</strong></label><input id="calc-monthly" type="range" min="100" max="1500" step="50" value="300" /></div>
+            <div class="field"><label for="calc-setup">One-Time Setup Fee (₹): <strong id="calc-setup-val">999</strong></label><input id="calc-setup" type="range" min="0" max="3000" step="100" value="999" /></div>
+            <div class="field"><label for="calc-offers">Extra Festival Offers / Month (₹100 each): <strong id="calc-offers-val">4</strong></label><input id="calc-offers" type="range" min="0" max="30" value="4" /></div>
+          </div>
+
+          <div class="calc-result">
+            <div class="stat-box"><span class="val" id="res-mrr">₹3,400</span><span class="lbl">Monthly Recurring</span></div>
+            <div class="stat-box"><span class="val" id="res-setup">₹9,990</span><span class="lbl">Setup Potential</span></div>
+            <div class="stat-box"><span class="val" id="res-year">₹50,790</span><span class="lbl">Year 1 Total</span></div>
+          </div>
+          <p class="sources-note">Note: Sirf estimation ke liye hai; income ki guarantee nahi.</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span style="font-size:1.7rem;">🤖</span>
+        <div><strong>Jugnu tip:</strong> Pehla mahina free do, doosre mahine se fee. Har mahine ek "is mahine ye badla" message bhejo, taaki owner ko value dikhe.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="pill pill-red">DHYAN RAKHO</span>
+          <h2 class="sec-title">Kaam <span class="hl">saaf rakho</span></h2>
+        </div>
+        <span class="pill pill-dark">9 / 10</span>
+      </div>
+
+      <div class="fact-grid">
+        <div class="card fact-card"><div class="req-icon">▦</div><div><h3>Static QR, apna link</h3><p>Dynamic QR wali sites trial ke baad code band kar sakti hain. Example: QR Code Generator PRO ke trial wale dynamic codes 14 din baad band.</p></div></div>
+        <div class="card fact-card"><div class="req-icon">☁️</div><div><h3>Host ke terms</h3><p>GitHub Pages online business ke liye allowed nahi. Vercel Hobby sirf non-commercial. Business use wala host chuno.</p></div></div>
+        <div class="card fact-card"><div class="req-icon">🧾</div><div><h3>Price sahi ho</h3><p>Har update owner se confirm. Menu pe likha price aur bill ka price same hona chahiye.</p></div></div>
+        <div class="card fact-card"><div class="req-icon">📸</div><div><h3>Photos apni</h3><p>Owner ki ya khud ki kheechi photos. Google se uthayi photo kisi aur ki ho sakti hai.</p></div></div>
+        <div class="card fact-card"><div class="req-icon">🔓</div><div><h3>Owner ko lock mat karo</h3><p>Hosting aur domain ki details owner ke saath share karo, taaki kal ko wo khud chala sakein.</p></div></div>
+        <div class="card fact-card"><div class="req-icon">💬</div><div><h3>Spam nahi</h3><p>Owners ko bulk messages mat bhejo. Ek dukaan, ek personal demo.</p></div></div>
+      </div>
+
+      <p class="sources-note">Sources: QR Code Generator support, GitHub Pages limits, Vercel Hobby plan (23 Nov 2026).</p>
+    </div>
+  </section>
+
+  <footer class="footer-hero">
+    <div class="container">
+      <svg width="78" height="78" viewBox="0 0 64 64" aria-hidden="true" style="margin-bottom:8px;">
+        <line x1="32" y1="6" x2="32" y2="14" stroke="#161B33" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="32" cy="5" r="4" fill="#FBC02D" stroke="#161B33" stroke-width="2.5"/>
+        <rect x="12" y="14" width="40" height="30" rx="14" fill="#FFFFFF" stroke="#161B33" stroke-width="3.5"/>
+        <rect x="17" y="19" width="30" height="20" rx="9" fill="#161B33"/>
+        <path d="M23 28 Q26 24 29 28" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M35 28 Q38 24 41 28" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M27 33 Q32 36 37 33" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="20" y="45" width="24" height="14" rx="6" fill="#FFFFFF" stroke="#161B33" stroke-width="3"/>
+        <rect x="18" y="43" width="28" height="6" rx="3" fill="#FBC02D" stroke="#161B33" stroke-width="2.5"/>
+      </svg>
+
+      <p style="font-weight:800;font-size:1.1rem;margin-bottom:10px;">Aise aur AI tricks ke liye</p>
+      <div class="hl-block" style="font-size:1.75rem;font-weight:900;">@groww.ithjen</div>
+      <p style="margin-top:10px;color:var(--ink-muted);font-weight:600;">Roz ek naya AI trick, Hinglish mein.</p>
+
+      <div style="margin-top:16px;"><a href="#top" class="btn btn-dark" style="border-radius:999px;">Back to Top ↑</a></div>
+
+      <div class="first-action-box">
+        <div style="font-size:0.76rem;font-weight:900;letter-spacing:0.08em;color:var(--yellow);margin-bottom:6px;">PEHLA KAAM</div>
+        <div style="font-size:1.15rem;font-weight:800;">Aaj ek dukaan ka menu photo karo aur Prompt 1 chalao</div>
+      </div>
+
+      <p style="font-weight:700;font-size:0.95rem;">Tumhare area ki kaunsi dukaan pehle? Apna pehla demo bana ke test karo!</p>
+
+      <p class="disclaimer">
+        Independent guide. Anthropic, WhatsApp, Meta ya kisi hosting company se affiliation nahi. Prices aur rules 23 Nov 2026 tak check kiye, badal sakte hain. Raju Dhaba, menu aur ₹ numbers examples hain, income ki guarantee nahi.
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    const QR = (() => {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      for (let i = 0, v = 1; i < 255; i++) {
+        EXP[i] = v; EXP[i + 255] = v; LOG[v] = i;
+        v <<= 1; if (v & 256) v ^= 0x11d;
+      }
+      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
+      function rsGenPoly(deg) {
+        let poly = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const root = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], root);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+      function rsEncode(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const msg = new Uint8Array(data.length + ecLen);
+        msg.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const coef = msg[i];
+          if (coef !== 0) for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
+        }
+        return msg.slice(data.length);
+      }
+      const SPECS_M = [
+        null,
+        [14, 10, [[1, 16]], []],
+        [26, 16, [[1, 28]], [6, 18]],
+        [42, 26, [[1, 44]], [6, 22]],
+        [62, 18, [[2, 32]], [6, 26]],
+        [84, 24, [[2, 43]], [6, 30]],
+        [106, 16, [[4, 27]], [6, 34]],
+        [122, 18, [[4, 31]], [6, 22, 38]],
+        [152, 22, [[2, 38], [2, 39]], [6, 24, 42]],
+        [180, 22, [[3, 36], [2, 37]], [6, 26, 46]],
+        [213, 26, [[4, 43], [1, 44]], [6, 28, 50]]
+      ];
+      function buildDataCodewords(bytes, version) {
+        const spec = SPECS_M[version];
+        const totalDataCw = spec[2].reduce((s, b) => s + b[0] * b[1], 0);
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, version >= 10 ? 16 : 8);
+        for (const b of bytes) pushBits(b, 8);
+        const maxBits = totalDataCw * 8;
+        for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+        let padToggle = true;
+        while (bits.length < maxBits) { pushBits(padToggle ? 0xEC : 0x11, 8); padToggle = !padToggle; }
+        const out = new Uint8Array(totalDataCw);
+        for (let i = 0; i < totalDataCw; i++) {
+          let val = 0;
+          for (let b = 0; b < 8; b++) val = (val << 1) | bits[i * 8 + b];
+          out[i] = val;
+        }
+        return out;
+      }
+      function interleaveBlocks(dataCw, version) {
+        const [, ecPerBlock, groups] = SPECS_M[version];
+        const dataBlocks = [], ecBlocks = [];
+        let offset = 0;
+        for (const [count, len] of groups) {
+          for (let i = 0; i < count; i++) {
+            const blk = dataCw.slice(offset, offset + len);
+            offset += len;
+            dataBlocks.push(blk);
+            ecBlocks.push(rsEncode(blk, ecPerBlock));
+          }
+        }
+        const result = [];
+        const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
+        for (let i = 0; i < maxDataLen; i++) for (const b of dataBlocks) if (i < b.length) result.push(b[i]);
+        for (let i = 0; i < ecPerBlock; i++) for (const b of ecBlocks) result.push(b[i]);
+        return result;
+      }
+      function computeFormatBits(mask) {
+        const data = (0b00 << 3) | mask;
+        let rem = data << 10;
+        for (let i = 14; i >= 10; i--) if ((rem >> i) & 1) rem ^= 0x537 << (i - 10);
+        return ((data << 10) | rem) ^ 0x5412;
+      }
+      function computeVersionBits(version) {
+        let rem = version << 12;
+        for (let i = 17; i >= 12; i--) if ((rem >> i) & 1) rem ^= 0x1f25 << (i - 12);
+        return (version << 12) | rem;
+      }
+      function generateMatrix(text) {
+        const bytes = new TextEncoder().encode(text || 'https://raju-dhaba.pages.dev');
+        let version = 1;
+        while (version <= 10 && bytes.length > SPECS_M[version][0]) version++;
+        if (version > 10) return generateMatrix(text.slice(0, 180));
+        const size = version * 4 + 17;
+        const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const setMod = (r, c, val) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) { grid[r][c] = val ? 1 : 0; isFunc[r][c] = 1; }
+        };
+        const drawFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+            const r = r0 + dr, c = c0 + dc;
+            if (r < 0 || r >= size || c < 0 || c >= size) continue;
+            const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const inCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            setMod(r, c, inBox && (onBorder || inCenter));
+          }
+        };
+        drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+        const align = SPECS_M[version][3];
+        for (const r of align) for (const c of align) {
+          if (isFunc[r][c]) continue;
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+            setMod(r + dr, c + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+          }
+        }
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunc[6][i]) setMod(6, i, i % 2 === 0);
+          if (!isFunc[i][6]) setMod(i, 6, i % 2 === 0);
+        }
+        setMod(size - 8, 8, 1);
+        for (let i = 0; i < 9; i++) { if (!isFunc[8][i]) setMod(8, i, 0); if (!isFunc[i][8]) setMod(i, 8, 0); }
+        for (let i = 0; i < 8; i++) { if (!isFunc[8][size - 1 - i]) setMod(8, size - 1 - i, 0); if (!isFunc[size - 1 - i][8]) setMod(size - 1 - i, 8, 0); }
+        if (version >= 7) {
+          const vBits = computeVersionBits(version);
+          for (let i = 0; i < 18; i++) {
+            const bit = (vBits >> i) & 1, a = Math.floor(i / 3), b = size - 11 + (i % 3);
+            setMod(a, b, bit); setMod(b, a, bit);
+          }
+        }
+        const codewords = interleaveBlocks(buildDataCodewords(bytes, version), version);
+        const totalBits = codewords.length * 8;
+        let bitIdx = 0, up = true;
+        for (let col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col = 5;
+          for (let i = 0; i < size; i++) {
+            const r = up ? size - 1 - i : i;
+            for (const c of [col, col - 1]) if (!isFunc[r][c]) {
+              let bit = 0;
+              if (bitIdx < totalBits) { bit = (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1; bitIdx++; }
+              grid[r][c] = bit;
+            }
+          }
+          up = !up;
+        }
+        const maskFns = [
+          (r, c) => (r + c) % 2 === 0, (r) => r % 2 === 0, (_, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
+          (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0, (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+          (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0, (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+        ];
+        function applyFormat(mat, mask) {
+          const fmt = computeFormatBits(mask);
+          for (let i = 0; i <= 5; i++) mat[8][i] = (fmt >> (14 - i)) & 1;
+          mat[8][7] = (fmt >> 8) & 1; mat[8][8] = (fmt >> 7) & 1; mat[7][8] = (fmt >> 6) & 1;
+          for (let i = 9; i < 15; i++) mat[14 - i][8] = (fmt >> (14 - i)) & 1;
+          for (let i = 0; i < 8; i++) mat[8][size - 1 - i] = (fmt >> i) & 1;
+          for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+        }
+        function penalty(mat) {
+          let score = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            for (let c = 1; c < size; c++) {
+              if (mat[r][c] === mat[r][c - 1]) run++;
+              else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+            }
+            if (run >= 5) score += 3 + (run - 5);
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (mat[r][c] === mat[r - 1][c]) run++;
+              else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+            }
+            if (run >= 5) score += 3 + (run - 5);
+          }
+          for (let r = 0; r < size - 1; r++) for (let c = 0; c < size - 1; c++) {
+            const s = mat[r][c] + mat[r + 1][c] + mat[r][c + 1] + mat[r + 1][c + 1];
+            if (s === 0 || s === 4) score += 3;
+          }
+          return score;
+        }
+        let bestMat = null, bestScore = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const mat = grid.map((row, r) => row.map((v, c) => (!isFunc[r][c] && maskFns[m](r, c) ? v ^ 1 : v)));
+          applyFormat(mat, m);
+          const sc = penalty(mat);
+          if (sc < bestScore) { bestScore = sc; bestMat = mat; }
+        }
+        return bestMat;
+      }
+      function toSvg(text, pxSize = 180) {
+        const mat = generateMatrix(text), n = mat.length, qz = 2, total = n + qz * 2;
+        let paths = '';
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) paths += `M${c + qz},${r + qz}h1v1h-1z`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${pxSize}" height="${pxSize}" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#FFFFFF"/><path d="${paths}" fill="#161B33"/></svg>`;
+      }
+      return { toSvg };
+    })();
+
+    const DEMO_ITEMS = [
+      { id: 1, name: 'Paneer Tikka', price: 220, cat: 'Starters', emoji: '🧀' },
+      { id: 2, name: 'Dal Makhani', price: 180, cat: 'Mains', emoji: '🍲' },
+      { id: 3, name: 'Butter Naan', price: 40, cat: 'Breads', emoji: '🫓' },
+      { id: 4, name: 'Sweet Lassi', price: 70, cat: 'Beverages', emoji: '🥛' },
+      { id: 5, name: 'Masala Chai', price: 20, cat: 'Beverages', emoji: '☕' }
+    ];
+    const demoCart = { 1: 1, 3: 2 };
+    let demoCat = 'All';
+
+    function renderDemoMenu() {
+      const list = document.getElementById('demo-menu-list');
+      const items = demoCat === 'All' ? DEMO_ITEMS : DEMO_ITEMS.filter(i => i.cat === demoCat);
+      list.innerHTML = items.map(item => {
+        const qty = demoCart[item.id] || 0;
+        return `
+          <div class="dish-item">
+            <div class="dish-left">
+              <div class="dish-thumb">${item.emoji}</div>
+              <div>
+                <div class="dish-name"><span class="veg-dot"></span>${item.name}</div>
+                <div class="dish-price">₹${item.price}</div>
+              </div>
+            </div>
+            <div class="qty-ctrl">
+              ${qty > 0 ? `<button class="qty-btn" type="button" onclick="updateCart(${item.id}, -1)">−</button><span class="qty-val">${qty}</span>` : ''}
+              <button class="qty-btn add" type="button" onclick="updateCart(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      let count = 0, total = 0;
+      for (const item of DEMO_ITEMS) { const q = demoCart[item.id] || 0; count += q; total += q * item.price; }
+      document.getElementById('demo-cart-summary').textContent = `${count} item${count === 1 ? '' : 's'} · ₹${total}`;
+      document.getElementById('demo-wa-btn').disabled = count === 0;
+    }
+
+    window.updateCart = function(id, delta) { demoCart[id] = Math.max(0, (demoCart[id] || 0) + delta); renderDemoMenu(); };
+
+    document.getElementById('demo-filters').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-tab')) return;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      demoCat = e.target.dataset.cat;
+      renderDemoMenu();
+    });
+
+    document.getElementById('toggle-offer-btn').addEventListener('click', () => {
+      const banner = document.getElementById('demo-offer-banner');
+      banner.style.display = banner.style.display === 'none' ? 'block' : 'none';
+    });
+
+    document.getElementById('demo-wa-btn').addEventListener('click', () => {
+      const lines = []; let total = 0;
+      for (const item of DEMO_ITEMS) { const q = demoCart[item.id] || 0; if (q > 0) { lines.push(`${q} ${item.name} (₹${q * item.price})`); total += q * item.price; } }
+      const table = document.getElementById('demo-table').value.trim() || 'Table 4';
+      const rawPhone = document.getElementById('p-num').value.replace(/\D/g, '').slice(-10) || '9876543210';
+      const msg = `Order: ${lines.join(', ')}, ${table}, Total: ₹${total}`;
+      window.open(`https://wa.me/91${rawPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    window.toggleReq = function(el) { el.classList.toggle('checked'); };
+    window.toggleStep = function(el) {
+      el.classList.toggle('done');
+      el.querySelector('.step-check').textContent = el.classList.contains('done') ? '✓ Done' : 'Mark Done';
+      const doneCount = document.querySelectorAll('#steps-list .step-row.done').length;
+      document.getElementById('steps-progress').textContent = `${doneCount} / 5 Done`;
+    };
+
+    function updateWaTester() {
+      const digits = document.getElementById('wa-phone').value.replace(/\D/g, '').slice(-10) || 'XXXXXXXXXX';
+      const table = document.getElementById('wa-table').value.trim();
+      const msgBody = document.getElementById('wa-msg').value.trim();
+      const fullMsg = table ? `${msgBody}, ${table}` : msgBody;
+      const url = `https://wa.me/91${digits}?text=${encodeURIComponent(fullMsg)}`;
+      document.getElementById('wa-preview-url').textContent = url;
+      document.getElementById('wa-test-anchor').href = url;
+    }
+    ['wa-phone', 'wa-table', 'wa-msg'].forEach(id => document.getElementById(id).addEventListener('input', updateWaTester));
+
+    function updatePrompts() {
+      const rest = document.getElementById('p-rest').value.trim() || '[restaurant name]';
+      const area = document.getElementById('p-area').value.trim() || '[area]';
+      const owner = document.getElementById('p-owner').value.trim() || '[owner name]';
+      const num = document.getElementById('p-num').value.replace(/\D/g, '').slice(-10) || '[owner number]';
+      const date = document.getElementById('p-date').value.trim() || '[date]';
+      const setup = document.getElementById('p-setup').value.trim() || '[X]';
+      const link = document.getElementById('p-link').value.trim() || '[link]';
+      const offer = document.getElementById('p-offer').value.trim() || '[offer text, valid till date]';
+      const menu = document.getElementById('p-menu').value.trim() || '[paste]';
+      const changes = document.getElementById('p-changes').value.trim() || '[changes]';
+
+      document.getElementById('prompt-1-box').textContent =
+`Build a single-file, mobile-first HTML menu website for ${rest}, ${area}. Menu (category, dish, price, veg or non-veg): ${menu}. Use big readable text, fast loading on cheap phones, no external libraries. Each dish gets a + button; a cart bar shows items and total; an 'Order on WhatsApp' button opens https://wa.me/91${num}?text= with the order, table number and total, URL-encoded. Add 'Prices updated on ${date}' at the bottom. Return only the HTML file.`;
+
+      document.getElementById('prompt-2-box').textContent =
+`Here is my current menu HTML. Changes: ${changes}. Keep everything else exactly the same, update the 'Prices updated on' date to ${date}, and return the full file.`;
+
+      document.getElementById('prompt-3-box').textContent =
+`Write a short, polite WhatsApp message in Hinglish to ${owner} of ${rest}. I made a free demo QR menu for them: ${link}. In 3 lines explain: customers scan, see photos and prices, and order on WhatsApp. Offer: setup Rs ${setup} one time + Rs 300 per month for updates. No pressure; end with one simple yes or no question.`;
+
+      document.getElementById('prompt-4-box').textContent =
+`Add an 'Offer of the week' banner to this menu HTML: ${offer}. Show it at the top, make it hide automatically after the date, and keep the rest of the page unchanged. Return the full file.`;
+    }
+    ['p-rest', 'p-area', 'p-owner', 'p-num', 'p-date', 'p-setup', 'p-link', 'p-offer', 'p-menu', 'p-changes'].forEach(id => document.getElementById(id).addEventListener('input', updatePrompts));
+
+    function updateQrStudio() {
+      const url = document.getElementById('qr-url-input').value.trim() || 'https://raju-dhaba.pages.dev';
+      const shop = document.getElementById('qr-shop-input').value.trim() || 'Raju Dhaba';
+      const sub = document.getElementById('qr-sub-input').value.trim() || 'Scan for menu';
+      document.getElementById('standee-title').textContent = sub;
+      document.getElementById('standee-shop').textContent = shop;
+      document.getElementById('studio-qr-slot').innerHTML = QR.toSvg(url, 200);
+    }
+    ['qr-url-input', 'qr-shop-input', 'qr-sub-input'].forEach(id => document.getElementById(id).addEventListener('input', updateQrStudio));
+
+    window.downloadQrSvg = function() {
+      const url = document.getElementById('qr-url-input').value.trim() || 'https://raju-dhaba.pages.dev';
+      const shop = (document.getElementById('qr-shop-input').value.trim() || 'menu').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const svg = QR.toSvg(url, 400);
+      const blob = new Blob([svg], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${shop}-static-qr.svg`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Static QR SVG downloaded!');
+    };
+
+    window.exportPrompt1MenuHtml = function() {
+      const rest = document.getElementById('p-rest').value.trim() || 'Raju Dhaba';
+      const area = document.getElementById('p-area').value.trim() || 'Local Area';
+      const num = document.getElementById('p-num').value.replace(/\D/g, '').slice(-10) || '9876543210';
+      const date = document.getElementById('p-date').value.trim() || '23 Nov 2026';
+      const rawMenu = document.getElementById('p-menu').value.trim();
+
+      const parsed = [];
+      rawMenu.split(';').forEach((part, idx) => {
+        const clean = part.trim();
+        if (!clean) return;
+        const catSplit = clean.split(':');
+        const category = catSplit.length > 1 ? catSplit[0].trim() : 'Menu';
+        const body = catSplit.length > 1 ? catSplit.slice(1).join(':').trim() : clean;
+        const priceMatch = body.match(/(?:Rs\.?|₹)\s*(\d+)/i);
+        const price = priceMatch ? parseInt(priceMatch[1], 10) : 100;
+        const isNonVeg = /non[-\s]?veg/i.test(body);
+        const name = body.replace(/(?:Rs\.?|₹)\s*\d+/i, '').replace(/\((?:non[-\s]?veg|veg)\)/i, '').trim() || `Dish ${idx + 1}`;
+        parsed.push({ id: idx + 1, category, name, price, veg: !isNonVeg });
+      });
+
+      const itemsJson = JSON.stringify(parsed.length ? parsed : [{ id: 1, category: 'Specials', name: 'Paneer Tikka', price: 220, veg: true }]);
+      const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+      const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(rest)} — Menu</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#faf6ee;color:#161b33;padding-bottom:92px}
+header{background:#b81d24;color:#fff;padding:18px 16px}
+h1{margin:0;font-size:1.5rem} .sub{opacity:.9;font-size:.9rem;margin-top:4px}
+.wrap{max-width:600px;margin:0 auto;padding:14px}
+.cat{font-weight:800;font-size:1rem;margin:16px 0 8px;text-transform:uppercase;color:#4a516d}
+.card{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid #e2d7c1;border-radius:12px;padding:12px;margin-bottom:10px}
+.dot{display:inline-block;width:10px;height:10px;border:1.5px solid #169c58;margin-right:6px}
+.dot.nv{border-color:#d93025}
+.price{font-weight:800;color:#e85d2a;margin-top:3px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:8px;border:1.5px solid #161b33;background:#fbc02d;font-weight:900;font-size:1.1rem}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #161b33;padding:10px 14px;display:flex;gap:8px;align-items:center}
+.bar input{width:95px;padding:9px;border:1.5px solid #161b33;border-radius:8px;font-weight:700}
+.wa{flex:1;background:#169c58;color:#fff;border:2px solid #161b33;border-radius:10px;padding:11px;font-weight:800;font-size:.95rem}
+.stamp{text-align:center;font-size:.8rem;color:#4a516d;margin:18px 0}
+</style>
+</head>
+<body>
+<header><h1>${esc(rest)}</h1><div class="sub">${esc(area)}</div></header>
+<div class="wrap" id="menu"></div>
+<div class="stamp">Prices updated on ${esc(date)}</div>
+<div class="bar">
+  <input id="tbl" value="Table 1" aria-label="Table number">
+  <button class="wa" id="orderBtn">Order on WhatsApp (₹0)</button>
+</div>
+<script>
+const ITEMS=${itemsJson};const cart={};
+function render(){
+  const cats=[...new Set(ITEMS.map(i=>i.category))];
+  document.getElementById('menu').innerHTML=cats.map(c=>'<div class="cat">'+c+'</div>'+ITEMS.filter(i=>i.category===c).map(i=>{
+    const q=cart[i.id]||0;
+    return '<div class="card"><div><span class="dot'+(i.veg?'':' nv')+'"></span><strong>'+i.name+'</strong><div class="price">₹'+i.price+'</div></div><div class="qty">'+(q?'<button onclick="chg('+i.id+',-1)">-</button><span>'+q+'</span>':'')+'<button onclick="chg('+i.id+',1)">+</button></div></div>';
+  }).join('')).join('');
+  let tot=0,cnt=0;ITEMS.forEach(i=>{const q=cart[i.id]||0;cnt+=q;tot+=q*i.price;});
+  document.getElementById('orderBtn').textContent=cnt?'Order on WhatsApp ('+cnt+' items · ₹'+tot+')':'Add dishes to order';
+}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);render();}
+document.getElementById('orderBtn').onclick=function(){
+  let lines=[],tot=0;ITEMS.forEach(i=>{const q=cart[i.id]||0;if(q){lines.push(q+' '+i.name+' (₹'+(q*i.price)+')');tot+=q*i.price;}});
+  if(!lines.length)return;
+  const tbl=document.getElementById('tbl').value||'Table 1';
+  const msg='Order: '+lines.join(', ')+', '+tbl+', Total: ₹'+tot;
+  location.href='https://wa.me/91${num}?text='+encodeURIComponent(msg);
+};
+render();
+<\/script>
+</body>
+</html>`;
+
+      const slug = rest.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const blob = new Blob([html], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${slug}-qr-menu.html`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Single-file menu HTML exported!');
+    };
+
+    function updateCalc() {
+      const clients = +document.getElementById('calc-clients').value;
+      const monthly = +document.getElementById('calc-monthly').value;
+      const setup = +document.getElementById('calc-setup').value;
+      const offers = +document.getElementById('calc-offers').value;
+
+      document.getElementById('calc-clients-val').textContent = clients;
+      document.getElementById('calc-monthly-val').textContent = monthly;
+      document.getElementById('calc-setup-val').textContent = setup;
+      document.getElementById('calc-offers-val').textContent = offers;
+
+      const mrr = clients * monthly + offers * 100;
+      const setupTotal = clients * setup;
+      const year1 = setupTotal + mrr * 12;
+
+      document.getElementById('res-mrr').textContent = `₹${mrr.toLocaleString('en-IN')}`;
+      document.getElementById('res-setup').textContent = `₹${setupTotal.toLocaleString('en-IN')}`;
+      document.getElementById('res-year').textContent = `₹${year1.toLocaleString('en-IN')}`;
+    }
+    ['calc-clients', 'calc-monthly', 'calc-setup', 'calc-offers'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2100);
+    }
+
+    window.copyTextById = function(id, label) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(txt).then(() => showToast(label || 'Copied!'));
+    };
+
+    document.getElementById('hero-qr-slot').innerHTML = QR.toSvg('https://raju-dhaba.pages.dev', 134);
+    renderDemoMenu();
+    updateWaTester();
+    updatePrompts();
+    updateQrStudio();
+    updateCalc();
+  </script>
+</body>
+</html>
